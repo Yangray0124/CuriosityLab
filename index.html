@@ -1,11 +1,129 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CuriosityLab — Explore how curiosity grows</title><style>
-:root{color-scheme:light;--ink:#182d2b;--muted:#687a74;--paper:#f3f5ef;--accent:#176b59;--line:#dce5db;--gold:#ac7a37}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 16px;color:var(--ink)}button:hover{border-color:var(--accent)}button:disabled{cursor:default;opacity:.5}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.active{background:#dcece5;border-color:var(--accent)}header{max-width:1160px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header strong{font-size:20px;letter-spacing:-.03em}header span{color:var(--muted);font-size:12px;letter-spacing:.12em}nav{display:flex;gap:7px}main{max-width:1160px;margin:auto;padding:8px 24px 40px}.eyebrow{color:var(--accent);letter-spacing:.13em;font-size:12px;font-weight:700;text-transform:uppercase}h1{font-size:clamp(30px,5vw,48px);line-height:1.17;margin:8px 0 14px;letter-spacing:-.04em}h2{font-size:22px;line-height:1.35;margin:5px 0 12px}h3{font-size:16px;margin:5px 0}p{margin:8px 0 16px}small,.muted{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;margin-top:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 15px #152e2010}.hero{background:#e6eee5;padding:24px;border-radius:13px;margin:16px 0}.hero h2{font-size:clamp(22px,4vw,30px);margin:10px 0}.pill{display:inline-block;background:#e6eee5;border-radius:20px;padding:3px 10px;font-size:12px;color:var(--accent)}.buttons{display:flex;gap:8px;flex-wrap:wrap}.option{display:block;width:100%;text-align:left;margin:6px 0}.extra{border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0}.extra summary{cursor:pointer}.progress{height:6px;background:#e4ebe4;border-radius:10px;overflow:hidden;margin:10px 0 20px}.progress i{display:block;background:var(--accent);height:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{background:#f3f6f2;border-radius:10px;padding:10px}.stats b{display:block;font-size:23px}.stats small{font-size:11px}.sep{height:1px;background:var(--line);margin:18px 0}.history{max-height:310px;overflow:auto}.hist{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid var(--line);padding:8px 0}.hidden{display:none!important}svg{width:100%;height:auto;display:block}.legend{display:flex;gap:15px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}.footer{font-size:12px;color:var(--muted);margin-top:20px}.bench-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bench-controls input{width:90px;border:1px solid var(--line);border-radius:8px;padding:8px}.metric{font-size:32px;font-weight:700;color:var(--accent)}@media(max-width:760px){.layout{grid-template-columns:1fr}main,header{padding-left:14px;padding-right:14px}.panel{padding:16px}nav button{padding:7px 10px}.stats b{font-size:20px}}
- .pill{font-weight:650;letter-spacing:.04em}.hero{background:linear-gradient(135deg,#e6eee5,#f4f0df);border:1px solid #dce5db}.hero h2{max-width:26ch}.extra[open]{background:#f8faf6}.option:hover{background:#f4f8f2}
-.intro{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:center;background:#e7eee4;border:1px solid #d7e2d5;border-radius:18px;padding:22px 26px;margin:18px 0}.intro h2{margin:4px 0 8px;font-size:23px}.intro p{margin:0 0 10px}.intro-steps{display:grid;gap:8px}.intro-step{display:flex;gap:10px;align-items:center;font-size:14px}.num{display:grid;place-items:center;width:28px;height:28px;background:white;color:var(--accent);font-weight:700;border-radius:50%;flex-shrink:0}.personal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:16px}.personal b{color:var(--accent)}.personal small{display:block}.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 22px}.step{border-top:3px solid #e2e8e2;padding-top:6px;font-size:12px;color:var(--muted)}.step.current{border-color:var(--accent);font-weight:700;color:var(--accent)}.step.done{border-color:#95b3a5}.step b{display:block}.phase{background:#f3f6f2;border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.phase p{margin:3px 0;font-size:13px}.phase b{color:var(--accent)}.resultscore{font-size:40px;line-height:1.15;color:var(--accent);font-weight:800;letter-spacing:-.04em}.signal{display:grid;grid-template-columns:1fr auto;gap:2px 10px;border-bottom:1px solid var(--line);padding:10px 0}.signal small{grid-column:1 / -1}.signal b{color:var(--accent)}.strategy-grid{display:grid;gap:8px}.strategy-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px}.strategy-item strong{font-size:13px}.tinybar{height:6px;border-radius:9px;background:#e3eae1;overflow:hidden;margin:7px 0 4px}.tinybar i{height:100%;display:block;background:var(--accent);border-radius:9px}.explain{font-size:13px;color:var(--muted);margin-top:8px}.details-help{margin:15px 0;border:1px solid var(--line);padding:12px;border-radius:10px}.details-help summary{cursor:pointer;font-weight:650;color:var(--accent)}.details-help p{margin:8px 0;font-size:13px}.notice{color:#875d27;font-size:12px}.intro[hidden]{display:none}.empty{padding:20px 0;color:var(--muted)}@media(max-width:760px){.intro{grid-template-columns:1fr;padding:16px}.intro h2{font-size:20px}.stepper{gap:5px}.step{font-size:11px}.personal{padding:10px}.strategy-item strong{font-size:12px}}
-</style></head><body><header><div><strong>◈ CuriosityLab</strong> <span> / LEARNING RESEARCH</span></div><nav><button id="humanTab" class="active">我的探索</button><button id="simTab">演算法實驗</button></nav></header><main>
-<section id="human"><div class="eyebrow">Human-in-the-loop · Bayesian optimization</div><h1>什麼讓你好奇？</h1><p class="muted">一個會逐漸學習你喜歡怎麼接觸新知識的實驗。</p><section id="intro" class="intro"><div><div class="eyebrow">WHY THIS EXISTS</div><h2>不是考試，而是教系統了解你。</h2><p>同一個知識可以用問題、反直覺敘述、類比或直接定義來介紹。你每完成一輪，系統就記錄哪種方式讓你想探索、而且真的理解，下一輪便能更有依據地挑選策略。</p><small>前 4 輪建立初始資料；第 5 輪起使用 Bayesian Optimization。36 個主題，隨時可停，進度自動保留。</small></div><div class="intro-steps"><div class="intro-step"><span class="num">1</span><span><strong>感受開場</strong> — 想不想知道更多？</span></div><div class="intro-step"><span class="num">2</span><span><strong>閱讀與探索</strong> — 自由選讀延伸知識。</span></div><div class="intro-step"><span class="num">3</span><span><strong>理解與回饋</strong> — 看見本輪如何更新模型。</span></div><button id="dismissIntro">開始探索 / 收起說明</button></div></section><div class="personal"><div><b id="personalProgress">你的個人進度 · 0 / 36</b><small id="storageStatus">紀錄只保存在這個瀏覽器，不與其他訪客共用。</small></div><button id="showIntro">這個網站在做什麼？</button></div><div class="layout"><article class="panel"><div id="trial"></div></article><aside class="panel"><div class="eyebrow">Optimizer / live</div><h2>系統正在了解你</h2><p class="muted">這不是學習成績，而是不同呈現策略的實驗表現。模型會隨著你的回饋逐步調整。</p><div id="side"></div><div class="sep"></div><div class="buttons"><button id="export">匯出 JSON</button><button id="reset">重設實驗</button></div><p class="footer">資料僅存在本機瀏覽器；不需登入，不會傳送到伺服器。不同瀏覽器、裝置或無痕視窗不會同步。主題難度與先備知識尚未控制。</p></aside></div></section>
-<section id="sim" class="hidden"><div class="eyebrow">Synthetic benchmark · no human data</div><h1>BO 真的比較有效嗎？</h1><p class="muted">隨機產生具有不同偏好的模擬使用者，對比相同實驗預算下的 UCB 與 Random Search。評估依據為已知的模擬真實函數，不是人類學習成效。</p><div class="layout"><article class="panel"><h2>最佳解差距（Simple regret）</h2><p class="muted">越低越好；每條線為多個配對 seed 的平均。前四次使用相同的隨機初始設計。</p><div class="bench-controls"><label>Seeds <input id="seeds" type="number" min="1" max="200" value="40"></label><label>Trials <input id="budget" type="number" min="5" max="36" value="18"></label><button class="primary" id="run">執行實驗</button><button id="csv">匯出 CSV</button></div><div id="chart"></div><div class="legend"><span><i style="background:#176b59"></i>GP-UCB</span><span><i style="background:#ac7a37"></i>Random</span></div></article><aside class="panel"><h2>實驗摘要</h2><div id="metrics"></div><div class="sep"></div><h3>模型與假設</h3><p class="muted">固定 RBF + 類別核函數、常數先驗平均、觀測噪音；UCB = μ + 1.65σ。模擬器含隱藏偏好與少量交互作用。此處不聲稱真實人類有相同的反應模式。</p></aside></div></section>
-</main><script src="optimizer.js"></script><script src="topics.js"></script><script>
+
+:root{color-scheme:light;--ink:#202b27;--muted:#53635b;--paper:#f7f6f0;--white:#fffefb;--accent:#176b59;--accent-dark:#114e40;--line:#d9ded5;--gold:#ac7a37;--soft:#edf2e9;--serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer;min-height:42px;border:1px solid #c5cfc5;background:transparent;border-radius:7px;padding:9px 16px;color:var(--ink);font-weight:600;transition:background .16s,border-color .16s,color .16s}
+button:hover{background:var(--soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ac7a37;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+button.primary{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+button.primary:hover{background:var(--accent);border-color:var(--accent)}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.header-inner{max-width:1280px;margin:auto;padding:16px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-mark{width:36px;height:36px;flex:none;color:var(--accent-dark)}
+.brand strong{font:700 25px/1 Georgia,var(--serif);letter-spacing:-.055em}
+.brand span{display:block;margin-top:5px;color:var(--muted);font-size:9px;line-height:1.1;letter-spacing:.15em;font-weight:650}
+nav{display:flex;gap:7px;align-items:center}
+nav button{border-color:transparent;color:var(--muted);padding:7px 14px;min-height:40px}
+nav button.active{background:var(--soft);color:var(--accent-dark);border-color:#c9d8ca}
+main{max-width:1280px;margin:auto;padding:32px 36px 54px}
+.eyebrow{color:var(--accent-dark);letter-spacing:.13em;font-size:11px;line-height:1.5;font-weight:750;text-transform:uppercase}
+h1,h2,h3,p{overflow-wrap:anywhere}
+h1{font-family:var(--serif);font-size:clamp(36px,5vw,62px);font-weight:700;line-height:1.2;margin:10px 0 10px;letter-spacing:-.045em}
+h2{font-size:22px;line-height:1.45;margin:5px 0 12px;letter-spacing:-.025em}
+h3{font-size:15px;margin:5px 0 10px}
+p{margin:8px 0 16px}
+small,.muted{color:var(--muted);font-size:13px}
+.page-heading{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}
+.page-heading p{font-size:15px;max-width:72ch;margin:0}
+.edition{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.edition b{grid-row:span 2;font:400 42px/1 Georgia,serif;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.edition strong{color:var(--ink);font-size:12px;letter-spacing:.03em}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;background:#eef0e7;border:1px solid #d9dfd0;border-radius:4px;padding:24px 28px;margin:0 0 18px;position:relative}
+.intro h2{font-family:var(--serif);font-size:25px;margin:5px 0 8px}
+.intro p{font-size:14px;margin:0 0 8px;max-width:56ch}
+.intro small{display:block;font-size:12px}
+.intro-steps{display:grid;gap:7px;border-left:1px solid #cbd4c7;padding-left:24px}
+.intro-step{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.5}
+.num{display:grid;place-items:center;width:27px;height:27px;color:var(--accent-dark);border:1px solid #b7c8b8;font:600 13px Georgia,serif;border-radius:50%;flex-shrink:0}
+.intro-steps button{justify-self:start;margin-top:5px}
+.personal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-top:10px}
+.personal b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.personal small{display:block;font-size:12px}
+.personal button{font-size:12px;min-height:36px;padding:6px 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.panel{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:5px;padding:28px}
+article.panel{padding:32px 36px;border-top:3px solid var(--accent-dark);min-height:480px}
+aside.panel{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:4px 0 0 25px}
+aside.panel>h2{font-size:20px;margin-top:7px}
+aside.panel>p.muted{font-size:13px;margin-bottom:16px}
+.progress{height:3px;background:#e2e7de;overflow:hidden;margin:12px 0 22px}
+.progress i{display:block;background:var(--accent);height:100%;transition:width .2s ease}
+.pill{display:inline-block;border:1px solid #d1ddd1;background:transparent;border-radius:3px;padding:3px 8px;font-size:11px;color:var(--accent-dark);font-weight:650;letter-spacing:.04em}
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0 24px}
+.step{border-bottom:2px solid #e2e6de;padding:0 0 9px;font-size:12px;color:var(--muted)}
+.step b{display:inline-block;font:600 13px Georgia,serif;margin-right:7px;color:inherit}
+.step.current{border-color:var(--accent-dark);font-weight:750;color:var(--accent-dark)}
+.step.done{border-color:#91b3a1}
+.hero{position:relative;background:#eff2e9;padding:28px 30px;border-radius:3px;margin:18px 0 24px;border-left:3px solid #7d9e8a}
+.hero h2{font-family:var(--serif);font-size:clamp(23px,3.1vw,37px);font-weight:700;line-height:1.55;letter-spacing:-.025em;margin:0;max-width:25ch}
+.hero p{margin:15px 0 0;font-size:15px;max-width:60ch}
+#trial>h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,34px)}
+#trial>p:not(.muted){font-size:16px;line-height:1.9}
+#trial>.buttons{margin-top:18px}
+.buttons{display:flex;gap:9px;flex-wrap:wrap}
+#trial .primary{min-height:46px;padding:10px 21px}
+.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:10px 0;padding:14px 16px;background:var(--white);min-height:53px;line-height:1.6}
+.option::before{content:counter(choice,upper-alpha);counter-increment:choice;flex:none;display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:4px;color:var(--accent-dark);font:600 13px Georgia,serif}
+#trial{counter-reset:choice}
+.option:hover{background:var(--soft)}
+.extra{border:1px solid var(--line);border-radius:5px;padding:13px 15px;margin:9px 0;background:var(--white)}
+.extra summary{cursor:pointer;font-weight:650;color:var(--accent-dark)}
+.extra p{margin:10px 0 2px;font-size:14px}
+.extra[open]{background:#f2f5ef}
+#quiz{margin-top:12px}
+.phase{background:#eef1e8;border:1px solid #dce2d7;border-radius:4px;padding:14px 16px;margin:14px 0}
+.phase p{margin:5px 0;font-size:13px}
+.phase b{color:var(--accent-dark)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);padding:12px 0;margin:16px 0}
+.stats div{padding:3px 8px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:600 clamp(19px,2.4vw,29px)/1.4 Georgia,var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.stats small{display:block;font-size:11px}
+.sep{height:1px;background:var(--line);margin:22px 0}
+.history{max-height:310px;overflow:auto;overscroll-behavior:contain}
+.hist{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid var(--line);padding:10px 0}
+.hist b{color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.hidden,.intro[hidden]{display:none!important}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:15px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.footer{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.75}
+.bench-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 26px}
+.bench-controls label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.bench-controls input{width:80px;min-height:42px;border:1px solid #c5cfc5;border-radius:5px;padding:7px;background:var(--white);color:var(--ink)}
+.metric,.resultscore{font:600 44px/1.15 Georgia,var(--sans);font-variant-numeric:tabular-nums;color:var(--accent-dark);letter-spacing:-.04em}
+.resultscore{margin:12px 0}
+.resultscore small{font:500 13px var(--sans);letter-spacing:0}
+.signal{display:grid;grid-template-columns:1fr auto;gap:2px 10px;border-bottom:1px solid var(--line);padding:12px 0}
+.signal small{grid-column:1 / -1}
+.signal b{color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.strategy-grid{display:grid;gap:0;border-top:1px solid var(--line)}
+.strategy-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.strategy-item strong{font-size:13px}
+.tinybar{height:4px;border-radius:2px;background:#dce5d9;overflow:hidden;margin:8px 0 5px}
+.tinybar i{height:100%;display:block;background:var(--accent);border-radius:2px}
+.explain{font-size:12px;color:var(--muted);margin-top:8px}
+.details-help{margin:18px 0;border:1px solid var(--line);padding:12px;border-radius:4px}
+.details-help summary{cursor:pointer;font-weight:650;color:var(--accent-dark);font-size:13px}
+.details-help p{margin:8px 0;font-size:13px}
+.notice{color:#875d27;font-size:12px}
+.empty{padding:8px 0;color:var(--muted);font-size:13px}
+aside .buttons button{font-size:12px;min-height:38px;padding:7px 12px}
+#reset{color:#795347}
+#chart{overflow:hidden}
+.site-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+@media(max-width:1000px){main,.header-inner{padding-left:24px;padding-right:24px}.layout{gap:20px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}article.panel{padding:25px}aside.panel{padding-left:18px}.intro{gap:20px;padding:20px}.intro-steps{padding-left:18px}.hero{padding:24px}}
+@media(max-width:760px){main{padding:23px 16px 36px}.header-inner{padding:12px 16px;gap:10px;flex-wrap:wrap}.brand strong{font-size:23px}.brand-mark{width:30px;height:30px}nav{gap:3px}nav button{padding:6px 10px;font-size:13px}.page-heading{align-items:flex-start;gap:10px;margin-bottom:19px}.edition{display:none}.intro{grid-template-columns:1fr;gap:15px;padding:18px}.intro h2{font-size:21px}.intro-steps{border-left:0;border-top:1px solid #cbd4c7;padding:14px 0 0}.layout{grid-template-columns:1fr;margin-top:18px;gap:27px}article.panel{padding:20px;min-height:0}aside.panel{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.hero{padding:20px;margin:16px 0 21px}.stepper{gap:6px}.step{font-size:11px}.step b{margin-right:4px}.stats b{font-size:26px}.personal{gap:8px}.personal small{font-size:11px}}
+@media(max-width:380px){.header-inner{display:grid;grid-template-columns:1fr}.hero{padding:16px}.step b{display:block;margin-bottom:3px}article.panel{padding:16px}.personal button{width:100%}#trial>.buttons button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><header><div class="header-inner"><div class="brand"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" fill="none"><circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2"/><ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(45 18 18)" stroke="currentColor" stroke-width="1.2"/><ellipse cx="18" cy="18" rx="7" ry="15" transform="rotate(-45 18 18)" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="18" r="2.7" fill="currentColor"/></svg><div><strong>CuriosityLab</strong><span>THE SCIENCE OF CURIOSITY</span></div></div><nav aria-label="主要導覽"><button id="humanTab" class="active" aria-pressed="true">我的探索</button><button id="simTab" aria-pressed="false">演算法實驗</button></nav></div></header><main>
+<section id="human"><div class="page-heading"><div><div class="eyebrow">01 / The exploration</div><h1>什麼讓你好奇？</h1><p class="muted">從一個問題出發，探索新知識，也讓系統逐漸認識你的學習偏好。</p></div><div class="edition"><span>EXPLORATION</span><b>36</b><strong>個知識主題</strong></div></div><section id="intro" class="intro"><div><div class="eyebrow">Field guide / 探索指南</div><h2>不是考試，而是教系統了解你。</h2><p>同一個知識可以用問題、反直覺敘述、類比或直接定義來介紹。你每完成一輪，系統就記錄哪種方式讓你想探索、而且真的理解，下一輪便能更有依據地挑選策略。</p><small>前 4 輪建立初始資料；第 5 輪起使用 Bayesian Optimization。36 個主題，隨時可停，進度自動保留。</small></div><div class="intro-steps"><div class="intro-step"><span class="num">1</span><span><strong>感受開場</strong> — 想不想知道更多？</span></div><div class="intro-step"><span class="num">2</span><span><strong>閱讀與探索</strong> — 自由選讀延伸知識。</span></div><div class="intro-step"><span class="num">3</span><span><strong>理解與回饋</strong> — 看見本輪如何更新模型。</span></div><button id="dismissIntro">開始探索 <span aria-hidden="true">↘</span></button></div></section><div class="personal"><div><b id="personalProgress">你的個人進度 · 0 / 36</b><small id="storageStatus">紀錄只保存在這個瀏覽器，不與其他訪客共用。</small></div><button id="showIntro">這個網站在做什麼？</button></div><div class="layout"><article class="panel"><div id="trial"></div></article><aside class="panel"><div class="eyebrow">Live research / 即時觀測</div><h2>系統正在了解你</h2><p class="muted">這不是學習成績，而是不同呈現策略的實驗表現。模型會隨著你的回饋逐步調整。</p><div id="side"></div><div class="sep"></div><div class="buttons"><button id="export">匯出 JSON</button><button id="reset">重設實驗</button></div><p class="footer">資料僅存在本機瀏覽器；不需登入，不會傳送到伺服器。不同瀏覽器、裝置或無痕視窗不會同步。主題難度與先備知識尚未控制。</p></aside></div></section>
+<section id="sim" class="hidden"><div class="page-heading"><div><div class="eyebrow">02 / The experiment · Synthetic benchmark</div><h1>BO 真的比較有效嗎？</h1><p class="muted">隨機產生具有不同偏好的模擬使用者，對比相同實驗預算下的 UCB 與 Random Search。評估依據為已知的模擬真實函數，不是人類學習成效。</p></div></div><div class="layout"><article class="panel"><h2>最佳解差距（Simple regret）</h2><p class="muted">越低越好；每條線為多個配對 seed 的平均。前四次使用相同的隨機初始設計。</p><div class="bench-controls"><label>Seeds <input id="seeds" type="number" min="1" max="200" value="40"></label><label>Trials <input id="budget" type="number" min="5" max="36" value="18"></label><button class="primary" id="run">執行實驗</button><button id="csv">匯出 CSV</button></div><div id="chart"></div><div class="legend"><span><i style="background:#176b59"></i>GP-UCB</span><span><i style="background:#ac7a37"></i>Random</span></div></article><aside class="panel"><h2>實驗摘要</h2><div id="metrics"></div><div class="sep"></div><h3>模型與假設</h3><p class="muted">固定 RBF + 類別核函數、常數先驗平均、觀測噪音；UCB = μ + 1.65σ。模擬器含隱藏偏好與少量交互作用。此處不聲稱真實人類有相同的反應模式。</p></aside></div></section>
+<footer class="site-footer"><span>CuriosityLab · Human-in-the-loop learning experiment</span><span>Bayesian optimization / Research prototype</span></footer></main><script src="optimizer.js"></script><script src="topics.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),{styles,space,key,fit,next,score,rng,benchmark}=BO;let D=[],order=[],session=null,result=null,pending=null,introSeen=false,storageOK=true;const STORAGE='curiositylab-v1';function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}function restore(){
 D=[];order=[];pending=null;introSeen=false;
 try{let data=JSON.parse(localStorage.getItem(STORAGE));if(data&&Array.isArray(data.D)&&Array.isArray(data.order)){D=data.D;order=data.order;pending=data.pending||null;introSeen=Boolean(data.introSeen)||D.length>0;}}catch{storageOK=false;}
@@ -26,7 +144,7 @@ $('storageStatus').classList.toggle('notice',!storageOK);
 }
 function setIntro(visible){$('intro').hidden=!visible;if(!visible){introSeen=true;save();}}
 $('dismissIntro').onclick=()=>setIntro(false);$('showIntro').onclick=()=>setIntro($('intro').hidden);
-function showTab(s){$('human').classList.toggle('hidden',s!=='human');$('sim').classList.toggle('hidden',s!=='sim');$('humanTab').classList.toggle('active',s==='human');$('simTab').classList.toggle('active',s==='sim');if(s==='sim'&&!result)runBench();}$('humanTab').onclick=()=>showTab('human');$('simTab').onclick=()=>showTab('sim');function describe(x){return `${styles[x.style]} · ${['完整揭露','給提示','保留答案'][x.gap]} · ${x.links} 條延伸`;}
+function showTab(s){$('human').classList.toggle('hidden',s!=='human');$('sim').classList.toggle('hidden',s!=='sim');$('humanTab').classList.toggle('active',s==='human');$('simTab').classList.toggle('active',s==='sim');$('humanTab').setAttribute('aria-pressed',String(s==='human'));$('simTab').setAttribute('aria-pressed',String(s==='sim'));if(s==='sim'&&!result)runBench();}$('humanTab').onclick=()=>showTab('human');$('simTab').onclick=()=>showTab('sim');function describe(x){return `${styles[x.style]} · ${['完整揭露','給提示','保留答案'][x.gap]} · ${x.links} 條延伸`;}
 function start(){
 if(D.length>=TOPICS.length){session=null;save();render();return;}
 let rec=next(D,Math.random);session={rec,topic:TOPICS[order[D.length]],stage:0,optionOrder:shuffle([0,1,2]),interest:null,opened:new Set(),answer:null,started:Date.now()};
